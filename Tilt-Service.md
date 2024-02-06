@@ -24,8 +24,6 @@ Read requests appear to return the last notify response. I don't think this is v
 
 ### Notifications
 
-#### Proper Notifications
-
 These are sent when something about the Tilt changes.
 
 These notifications tend to begin with `FD`, regardless of whether the tilt is locked or unlocked.
@@ -36,24 +34,39 @@ These notifications tend to begin with `FD`, regardless of whether the tilt is l
 |`FD 33` `01`|Tilt Locked|
 |`FD 34` `B1 FE`|Tilt angle <br/> -3.35° in this case
 
+### Write Requests
+These are followed up with a notification, to return a response to the write.
 
-#### Write Requests, followed by Notifications - 'read' functions
-
-To perform useful operations with the characteristics, you must write your request. The bike will then respond with a notification containing the response.
+I.e. To perform useful operations with the characteristic, you must write your request. The bike will then respond with a notification containing the response.
 
 Bear in mind that the result of the write is return asynchronously by a notification, and that these may not arrive immediately or in the same order.
+
+#### Response Header
 So that the (notify) response can be associated with the (write) request, each response begins with a 3 byte header that contains the request ID.
 
-These notifications tend to begin with FD (1111 1101b) or FE (1111 1110b).
+##### First Header Byte
+These notification headers tend to begin with FD (1111 1101b) or FE (1111 1110b).
 - FD signifies that tilt is unlocked.
 - FE signifies that tilt is locked.
+
+##### Second Header Byte
+This is the command byte that was written. It indicates that this notification is in response to that write request.
+
+##### Third Header Byte
+|Value|Notes|
+|-|-|
+|01|Data is always returned afterwards.|
+|02|There is no data afterwards. So this is either an error, or just an acknowledgement that the write was received.|
+|04|Data is always returned afterwards.|
+
+### Write Commands
 
 |Write Command <br/> Hex Data|Notification Response <br/> Example Hex Data|Notes|
 |-|-|-|
 |`01`|`FE 01 04` `00 00`||
 |`03`|`FE 03 04` `00 00`||
 |`0B`|`FE 0B 02`||
-|`0C`|`0D 00 00` `01 FA 01`||
+|`0C`|`0D 00 00` `01` `FA 01`|Response does not conform to expected format <br/> Possibly number of power on events. In this case 0x1FA=506.
 |`0E 02`|`FE 0E 02`||
 |`32`|`FE 32 02`||
 |`33`|`FE 33 02`||
