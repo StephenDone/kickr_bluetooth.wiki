@@ -67,5 +67,5 @@ These notifications tend to begin with FD (1111 1101b) or FE (1111 1110b).
 |`6A 00 00`|`FE 6A 01` `00 00`||
 |`6B`|`FE 6B 01` `00 00`||
 
-
+Please help improve this document. If you can fill in some blanks, that would be great. Also, if you spot any errors or omissions, please let me know.
 
