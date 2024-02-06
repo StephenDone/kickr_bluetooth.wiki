@@ -3,6 +3,17 @@ Bluetooth standard UUIDs are all based around the Bluetooth Base UUID of `xxxxxx
 In a similar way, the Wahoo UUIDs that I have seen so far have a base of `a026xxxx-0a7d-4ab3-97fa-f1500f9feb8b`.
 This is anecdotal, but holds true for me so far.
 
+## BLE Advertisement
+
+Very sensibly, the KICKR Bike advertises its most important services.
+
+```
+Found KICKR with name "KICKR BIKE xxxx", advertising...
+  00001818-0000-1000-8000-00805f9b34fb  Cycling Power
+  00001826-0000-1000-8000-00805f9b34fb  Fitness Machine
+  a026ee0d-0a7d-4ab3-97fa-f1500f9feb8b  ### KICKR Virtual Bike
+```
+
 ## BLE Services
 
 Note that in the table below, the names I have come up with for the Wahoo services are my own, since they are not documented, to my knowledge.
