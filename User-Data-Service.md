@@ -3,8 +3,8 @@
 The user data service on the KICKR bike only exposes the *Weight* characteristic.
 
 ```
-0000181c-0000-1000-8000-00805f9b34fb                        User Data Service
-  00002a98-0000-1000-8000-00805f9b34fb  ['read', 'write']   Weight Characteristic
+0000181c-0000-1000-8000-00805f9b34fb                     User Data Service
+00002a98-0000-1000-8000-00805f9b34fb  ['read', 'write']    Weight Characteristic
 ```
 
 ## Weight Characteristic
