@@ -129,10 +129,45 @@ The notifications take the following forms:
 |||
 |`02 00 00 00`|Groupset Config Change|
 
-
-
 ## KICKR Buttons Characteristic
 
 `a026e03c-0a7d-4ab3-97fa-f1500f9feb8b  ['notify']`
 
 This characteristic reads the shifter buttons.
+
+The notifications take the following two forms:
+- Notifications at regular intervals. These are 14 bytes long and provide the state of all 12 shifter buttons in each notification.
+- Notifications in response to button events. These are 3 bytes long and provide the state of a single button to which the transition relates.
+
+### Interval Notifications
+
+An example of this notification type is below. In these notifications, the position of the switch byte implicitly denotes the switch. The value of the byte specifies how many times the switch has been pushed and whether that switch is currently down or up. The most significant bit of each switch byte denotes the switch being depressed. The low order 7 bits are an incrementing roll counter - so if any notifications are missed, you can determine how many times the switch has been pressed since the last notification received, unless you miss more than 127 presses of a single button.
+
+| Data | Notes |
+|-|-|
+| ```FF 0F 02 07 05 03 02 29 00 03 03 01 00 0B```|Regular Notification - Chainring 1/2, Cassette 3/13|
+|``` FF 0F                                     ```|Command|
+|```       02                                  ```|Left Brake, pressed twice|
+|```          07                               ```|Left Top Front - Decline, pressed 7 times|
+|```             05                            ```|Left Top Back - Incline, pressed 5 times|
+|```                03                         ```|Left Shift Inner, pressed 3 times|
+|```                   02                      ```|Left Shift Outer, pressed twice|
+|```                      29                   ```|Left Steer, pressed 9 times|
+|```                         00                ```|Right Brake, pressed 0 times|
+|```                            03             ```|Right Top Back, pressed 3 times|
+|```                               03          ```|Right Top Front, pressed 3 times|
+|```                                  01       ```|Right Shift Inner, pressed once|
+|```                                     00    ```|Right Shift Outer, pressed 0 times|
+|```                                        0B ```|Right Steer|
+
+### Button Event Notifications
+
+These are sent each time 
+
+| Data | Notes |
+|-|-|
+| ```20 00 89```|Button Event Notification - |
+|``` 20 00    ```|Little Endian Bitfield - single set bit identifies switch<br/>20 00 -> 0x0020 -> bit 5 set -> Left Steer|
+|||
+|```       89 ```|MSB is Button Down flag -> Button is down<br/>Low order 7 bits are switch press count<br/>Switch pressed 9 times|
+|||
