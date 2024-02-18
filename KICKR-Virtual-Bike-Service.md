@@ -35,57 +35,66 @@ I.E. The command must always be 6 bytes. If there are fewer than 3 chainrings, t
 
 #### Example Chainring Configurations
 
-```
-2 Chainrings of 34 (0x22) and 50 (0x32) teeth...
-02 83  00  22 32 00  34/50 Di2 or mechanical
-02 83  01  22 32 00  34/50 Di2 Synchro
-02 83  02  16 27 00  22/39 SRAM eTap
-02 83  03  22 32 00  34/50 SRAM Mechanical
-02 83  04  22 32 00  34/50 Campagnolo
+|Command / Data|Notes|
+|-|-|
+|`02 83  00  22 32 00` | 2x 34/50 Di2 or mechanical |
+|`02 83  01  22 32 00` | 2x 34/50 Di2 Synchro |
+|`02 83  02  16 27 00` | 2x 22/39 SRAM eTap |
+|`02 83  03  22 32 00` | 2x 34/50 SRAM Mechanical |
+|`02 83  04  22 32 00` | 2x 34/50 Campagnolo |
+|`02 83  04  2a 00 00` | 1x 42 Campagnolo |
+|`02 83  04  1e 27 32` | 3x 30/39/50 Campagnolo - a triple |
 
-Single Chainring - 42 Campagnolo
-02 83  04  2a 00 00
-
-Triple Chainring - 30/39/50 Campagnolo
-02 83  04  1e 27 32
-```
 #### Example Chainring Write Notifications
 
 Writing the following chainring configuration...
-```
-   02    83  02  16 27 00  22/39 SRAM eTap
-```
-...yields the following notification as a response...
-```
-fe 02 01 83  02  16 27 00
-fd 02 00 ff ff
-```
+
+`   02    83  02  16 27 00`  22/39 SRAM eTap
+
+...yields the following two notifications as a response...
+
+`fe 02 01 83  02  16 27 00`
+
+`fd 02 00 ff ff`
+
 
 ### Writing the Cassette Configuration
 
-Notes
+The cassette configuration can contain up to 13 gears. If the desired configuration has less than 13 gears, the remaining fields must be filled with zeroes, to pad the write out to the same length.
+
+|Command|Data|Notes|
+|-|-|-|
+|`02 84`|`AA BB CC DD EE FF GG HH II JJ KK LL MM`|AA to MM are the gears|
+|Examples|
+|`02 84`|`17 16 15 14 13 12 11 10 0f 0e 0d 0c 0b`|A 23-11, 13-speed cassette|
+|`02 84`|`1b 18 15 13 11 0f 0e 0d 0c 00 00 00 00`|A 27-12, 9-speed cassette|
+
+### Example Cassette Write Notifications
+
+|Operation|Command|Data|
+|-|-|-|
+|Write |`   02    84` | `17 16 15 14 13 12 11 10 0f 0e 0d 0c 0b` |
+|Notify|`fe 02 01 84` | `17 16 15 14 13 12 11 10 0f 0e 0d 0c 0b` |
+||
+|Write |`   02    84` | `1b 18 15 13 11 0f 0e 0d 0c 00 00 00 00` |
+|Notify|`fe 02 01 84` | `1b 18 15 13 11 0f 0e 0d 0c 00 00 00 00` |
+
+### Writing the Braking Configuration
+
+This just determines which lever brakes the front brake, and which brakes the rear.
+
+|Operation|Command/Data|Notes|
+|-|-|-|
+|Write |`   02    00`|Front Brake on Right|
+|Notify|`fe 02 01 00`|
+||
+|Write |`   02    80`|Front Brake on Left |
+|Notify|`fe 02 01 80`|
+
+### To Do
 ```
-        // 13 Speed Cassette   <--          13 Speeds             -->
-        // Send    02    84    17 16 15 14 13 12 11 10 0f 0e 0d 0c 0b
-        // Recv fe 02 01 84    17 16 15 14 13 12 11 10 0f 0e 0d 0c 0b
-        //
-
-        // 9 Speed Cassette
-        // Send    02    84    1b 18 15 13 11 0f 0e 0d 0c 00 00 00 00
-
-        // Recv fe 02 01 84    1b 18 15 13 11 0f 0e 0d 0c 00 00 00 00
-
-
-        // Send    03
-        // Recv fe 03 01 00 01 ff
-
-        // Braking - Front on right
-        // Send    02    00
-        // Recv fe 02 01 00
-        //
-        // Braking - Front on left
-        // Send    02    80
-        // Recv fe 02 01 80
+Send    03
+Recv fe 03 01 00 01 ff
 ```
 
 ## KICKR Chosen Gear Characteristic
