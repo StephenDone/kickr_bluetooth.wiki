@@ -13,6 +13,8 @@ a026e03c-0a7d-4ab3-97fa-f1500f9feb8b  ['notify']                              KI
 
 ## KICKR Groupset Characteristic
 
+`a026e039-0a7d-4ab3-97fa-f1500f9feb8b  ['write-without-response', 'notify']`
+
 This characteristic configures the virtual groupset. Options include Di2/etap, number of chainrings and tooth count, cassette size and tooth count, left/right to front/rear brake configuration.
 
 ### Writing the Chainring Configuration
@@ -99,8 +101,38 @@ Recv fe 03 01 00 01 ff
 
 ## KICKR Chosen Gear Characteristic
 
+`a026e03a-0a7d-4ab3-97fa-f1500f9feb8b  ['notify']`
+
 This characteristic reads the current virtual gear selected by the rider.
 
+The notifications take the following forms:
+- Notifications at regular intervals. These are 11 bytes long and provide the count and index of chainring and cassette in each notification.
+- Notifications in response to shift events. These are 6 bytes long and provide the same data as the interval notifications, just without 5 bytes of padding.
+- Groupset configuration change notifications. These are 4 bytes in length.
+
+|Data|Notes|
+|-|-|
+| ```07 00 00 02 02 0d 00 00 00 00 00```|Regular Notification - Chainring 1/2, Cassette 3/13|
+|``` 07 00                            ```|Command|
+|```       00                         ```|Chainring Index - zero based, so (1)|
+|```          02                      ```|Cassette Index - zero based, so (3)|
+|```             02                   ```|Chainring Count (2)|
+|```                0d                ```|Cassette Size (13)|
+|```                   00 00 00 00 00 ```|Padding|
+|||
+| ```01 00 00 03 02 0d```|Event Notification - Chainring 1/2, Cassette 4/13|
+|``` 01 00             ```|Command|
+|```       00          ```|Chainring Index - zero based, so (1)|
+|```          03       ```|Cassette Index - zero based, so (4)|
+|```             02    ```|Chainring Count (2)|
+|```                0d ```|Cassette Size (13)|
+|||
+|`02 00 00 00`|Groupset Config Change|
+
+
+
 ## KICKR Buttons Characteristic
+
+`a026e03c-0a7d-4ab3-97fa-f1500f9feb8b  ['notify']`
 
 This characteristic reads the shifter buttons.
