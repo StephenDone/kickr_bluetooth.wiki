@@ -162,12 +162,12 @@ An example of this notification type is below. In these notifications, the posit
 
 ### Button Event Notifications
 
-These are sent each time 
+These are sent each time a button is pressed or released. In these notifications, the button is explicitly specified using (12 bits of) a 16-bit bitfield. Remember to re-order the bytes to form the bitfield. The index of the set bit in the bit field indicates which switch the event relates to. The order of the switches is as in the table above. The format of the single button state byte is as described for the interval notifications above.
 
 | Data | Notes |
 |-|-|
 | ```20 00 89```|Button Event Notification - |
-|``` 20 00    ```|Little Endian Bitfield - single set bit identifies switch<br/>20 00 -> 0x0020 -> bit 5 set -> Left Steer|
+|``` 20 00    ```|Little Endian 16-bit bitfield - single set bit identifies switch<br/>20 00 -> 0x0020 -> bit 5 set -> 6th bit -> Left Steer|
 |||
-|```       89 ```|MSB is Button Down flag -> Button is down<br/>Low order 7 bits are switch press count<br/>Switch pressed 9 times|
+|```       89 ```|Button State Byte <br/>MSB is Button Down flag -> Button is down<br/>Low order 7 bits are switch press count -> Switch pressed 9 times|
 |||
