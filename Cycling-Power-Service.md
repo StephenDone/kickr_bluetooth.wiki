@@ -19,6 +19,9 @@ All characteristics supported by the KICKR are detailed below:
 
 ```00002a65-0000-1000-8000-00805f9b34fb  ['read']```
 
+Reading this characteristic returns a bitfield that indicates the features that the cycling power service on the device supports.
+
+### KICKR Read
 ```
   Feature: data [0e 00] -> bitfield 0x000e -> 0000000000001110b
     0x00000002 Accumulated_Torque
@@ -30,15 +33,25 @@ All characteristics supported by the KICKR are detailed below:
 
 ```00002a5d-0000-1000-8000-00805f9b34fb  ['read']```
 
+Reading this characteristic returns the location of the power sensor, such as left/right crank, pedal or hub.
+
+### KICKR Read
 ```
 Sensor Location: [00] -> 0x00 -> Other
 ```
+Not very exciting!
 
 ## Cycling Power Measurement
 
 ```00002a63-0000-1000-8000-00805f9b34fb  ['notify']```
 
-### Example Notification Data
+This characteristic returns regular notifications of cycling power data. The 16-bit flags field contained in every notification specifies what cycling power data fields are in each notification. The flags field is present in each notification, since the data fields can vary with each notification when there are a lot of fields to send.
+
+Wheel and crank data includes a revolution count and a last revolution time. So wheel rpm and crank rpm are calculated by dividing change in revolution count by change in revolution time. It is done this way so that missed notifications do not significantly affect RPM and distance calculations.
+
+To calculate wheel speed, you must also know the wheel circumference - a wheel speed is not returned by this characteristic, only a wheel RPM.
+
+### Example KICKR Notification Data
 
 ```
 [3c 00 00 00 40 a4 5a fc 00 00 98 89 e3 1f 22 61]
@@ -58,6 +71,8 @@ LastWheelEventTime:17.20
 CumulativeCrankRevolutions:8163
 LastCrankEventTime:24.28
 ```
+
+The flag field in each KICKR notification is the same, since the bike returning very few data fields, and they can all fit in one notification.
 
 ## Cycling Power Control Point
 
