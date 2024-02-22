@@ -81,3 +81,10 @@ The flag field in each KICKR notification is the same, since the bike returning 
 ## Cycling Power Wahoo Extension
 
 ```a026e005-0a7d-4ab3-97fa-f1500f9feb8b  ['write', 'indicate']```
+
+This characteristic is a secondary, custom control point for the cycling power service. It controls erg, sim and level modes, as well as allowing setting of bike parameters, such as rolling resistance and drag coefficient. Commands are 'written' to the characteristic. Results of the commands are then 'indicated' back.
+
+|Command/Result|Data|Notes|
+|-|-|-|
+|`   54       06`|`00`/`01`|Erg Mode Power Smoothing. `00`=off, `01`=on|
+|`01 54 01 00 06`|`00`/`01`|Result|
