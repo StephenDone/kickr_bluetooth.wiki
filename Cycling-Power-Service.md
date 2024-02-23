@@ -84,8 +84,16 @@ The flag field in each KICKR notification is the same, since the bike returning 
 
 This characteristic is a secondary, custom control point for the cycling power service. It controls erg, sim and level modes, as well as allowing setting of bike parameters, such as rolling resistance and drag coefficient. Commands are 'written' to the characteristic. Results of the commands are then 'indicated' back.
 
+Some of the commands return strange results. This may be because the commands are not supported by the KICKR bike. These commands might be supported by the KICRK 'turbo trainer' variants. These commands include 'Cadence from ANT+', 'Control with ANT+ Power Meter' and 'Erg Mode Speed Simulation', which probably don't make sense for an indoor trainer bike.
+
 |Command/Result|Data|Notes|
 |-|-|-|
+|`   09 ec fc`||Unknown|
+|`01 09 02   `|||
+||
+|`   0a ec fc`||Unknown|
+|`01 0a 01 ff 90 8b ad 0c a8 69`|||
+||
 |`   54       01`|`00`/`01`|Cadence from ANT+. `00`=off, `01`=on|
 |`01 54       40`|||
 |`   55       06`||?|
@@ -116,7 +124,7 @@ This characteristic is a secondary, custom control point for the cycling power s
 |`    43       `|`34 21` `28 00` `58 02`|Set SIM Mode( Weight, CRR, Drag )... <br/> `34 21` -> `0x2134` = 8500 dec = Weight * 100 -> 85kg <br/> `28 00` -> `0x0028` = 40 dec = CRR * 1000 -> 0.040 <br/> `58 02` -> `0x0258` = 600 dec = Drag * 1000 -> 0.6 |
 |`01 43 01 00`|``||
 ||
-|`    44       `|`21 00`|Set Rolling Resistance. `21 00` -> `0x0021` = 33 dec = CRR * 1000 -> 0.033 |
+|`    44       `|`21 00`|Set Rolling Resistance (CRR). `21 00` -> `0x0021` = 33 dec = CRR * 1000 -> 0.033 |
 ||
 |`    45       `|`a0 01`|Set Drag Coefficient. `a0 01` -> `0x01a0` = 416 dec = C * 1000 -> 0.416 |
 ||
