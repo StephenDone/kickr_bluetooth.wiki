@@ -113,13 +113,16 @@ This characteristic is a secondary, custom control point for the cycling power s
 |`    42       `|`64 00`|Set Erg Power. [64 00] -> [0x0064] -> 100 dec = 100 Watts|
 |`01 42 01 00`|`64 00`|Result|
 ||
-|`    43       `|`34 21` `28 00` `58 02`|Set SIM Mode( Weight, CRR, Drag )... <br/> `34 21` -> `0x2134` = 8500 dec = Weight * 100 -> 85kg <br/> `28 00` -> `0x0028` = 40 dec = CRR * 1000 = 0.040 <br/> `58 02` -> `0x0258` = 600 dec = Drag * 1000 -> 0.6 |
+|`    43       `|`34 21` `28 00` `58 02`|Set SIM Mode( Weight, CRR, Drag )... <br/> `34 21` -> `0x2134` = 8500 dec = Weight * 100 -> 85kg <br/> `28 00` -> `0x0028` = 40 dec = CRR * 1000 -> 0.040 <br/> `58 02` -> `0x0258` = 600 dec = Drag * 1000 -> 0.6 |
 |`01 43 01 00`|``||
 ||
-|``|``||
-|``|``||
-|``|``||
-|``|``||
+|`    44       `|`21 00`|Set Rolling Resistance. `21 00` -> `0x0021` = 33 dec = CRR * 1000 -> 0.033 |
+||
+|`    45       `|`a0 01`|Set Drag Coefficient. `a0 01` -> `0x01a0` = 416 dec = C * 1000 -> 0.416 |
+||
+|`    46       `|`5c 7f`|Set SIM Mode Slope. Slope = (`Value` - 0x8000) * 100 / 0x8000 <br/> `5c 7f` -> `0x7f5c` -> (`0x7f5c` - 0x8000) * 100 / 0x8000 = 0.5% |
+||
+|`    47       `|Examples <br/>`15 81`<br/>`ea 7e`|Set Wind Speed. Speed(m/s) = (`Value` - 0x8000)/1000 <br/> `15 81` -> `0x8115` -> (`0x8115` - 0x8000)/1000 = 0.277 m/s = 1 km/h <br/> `ea 7e` -> `0x7eea` -> (`0x7eea` - 0x8000)/1000 = -0.277 m/s = -1 km/h|
 
 
 
