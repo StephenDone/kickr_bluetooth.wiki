@@ -95,18 +95,19 @@ Some of the commands return strange results. This may be because the commands ar
 |`01 0a 01 ff 90 8b ad 0c a8 69`|||
 ||
 |`   54       01`|`00`/`01`|Cadence from ANT+. `00`=off, `01`=on|
-|`01 54       40`|||
+|`01 54       40`||Result: Not supported?|
 |`   55       06`||?|
 |`01 55 01 00 06`|`00`|
 |`   55       05`||?|
 |`01 55       40`|`00`|
 ||
 |`   54       02`|`00`/`01`|Control with ANT+ Power Meter. `00`=off, `01`=on|
+|`01 54 40      `||Result: Not supported?|
 |`   0d       02`|`ce 04`|Write ANT+ ID. [ce 04] -> 0x04ce -> 1230 dec = ANT+ ID example|
 |`01 0d       40`||?|
 ||
 |`   54       03`|`00`/`01`|Erg Mode Speed Simulation. `00`=off, `01`=on|
-|`01 54       40`||Result ?|
+|`01 54       40`||Result: Not supported?|
 |`   55       06`||?|
 |`01 55 01 00 06`|`00`|
 |`   55       05`||?|
@@ -122,15 +123,19 @@ Some of the commands return strange results. This may be because the commands ar
 |`01 42 01 00`|`64 00`|Result|
 ||
 |`    43       `|`34 21` `28 00` `58 02`|Set SIM Mode( Weight, CRR, Drag )... <br/> `34 21` -> `0x2134` = 8500 dec = Weight * 100 -> 85kg <br/> `28 00` -> `0x0028` = 40 dec = CRR * 1000 -> 0.040 <br/> `58 02` -> `0x0258` = 600 dec = Drag * 1000 -> 0.6 |
-|`01 43 01 00`|``||
+|`01 43 01 00`||Result|
 ||
 |`    44       `|`21 00`|Set Rolling Resistance (CRR). `21 00` -> `0x0021` = 33 dec = CRR * 1000 -> 0.033 |
+|`01 44 01 00`|`21 00`|Result|
 ||
 |`    45       `|`a0 01`|Set Drag Coefficient. `a0 01` -> `0x01a0` = 416 dec = C * 1000 -> 0.416 |
+|`01 45 01 00`|`a0 01`|Result|
 ||
 |`    46       `|`5c 7f`|Set SIM Mode Slope. Slope = (`Value` - 0x8000) * 100 / 0x8000 <br/> `5c 7f` -> `0x7f5c` -> (`0x7f5c` - 0x8000) * 100 / 0x8000 = 0.5% |
+|`01 46 01 00`|`5c 7f`|Result|
 ||
 |`    47       `|Examples <br/>`15 81`<br/>`ea 7e`|Set Wind Speed. Speed(m/s) = (`Value` - 0x8000)/1000 <br/> `15 81` -> `0x8115` -> (`0x8115` - 0x8000)/1000 = 0.277 m/s = 1 km/h <br/> `ea 7e` -> `0x7eea` -> (`0x7eea` - 0x8000)/1000 = -0.277 m/s = -1 km/h|
+|`01 47 01 00`|`15 81`|Result|
 
 
 
