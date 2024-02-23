@@ -86,5 +86,42 @@ This characteristic is a secondary, custom control point for the cycling power s
 
 |Command/Result|Data|Notes|
 |-|-|-|
+|`   54       01`|`00`/`01`|Cadence from ANT+. `00`=off, `01`=on|
+|`01 54       40`|||
+|`   55       06`||?|
+|`01 55 01 00 06`|`00`|
+|`   55       05`||?|
+|`01 55       40`|`00`|
+||
+|`   54       02`|`00`/`01`|Control with ANT+ Power Meter. `00`=off, `01`=on|
+|`   0d       02`|`ce 04`|Write ANT+ ID. [ce 04] -> 0x04ce -> 1230 dec = ANT+ ID example|
+|`01 0d       40`||?|
+||
+|`   54       03`|`00`/`01`|Erg Mode Speed Simulation. `00`=off, `01`=on|
+|`01 54       40`||Result ?|
+|`   55       06`||?|
+|`01 55 01 00 06`|`00`|
+|`   55       05`||?|
+|`01 55       40`|`00`|
+||
 |`   54       06`|`00`/`01`|Erg Mode Power Smoothing. `00`=off, `01`=on|
 |`01 54 01 00 06`|`00`/`01`|Result|
+||
+|`    41       `|`01`-`09`|Set Level 1-9|
+|`01 41 01 00`|`01`-`09`|Result|
+||
+|`    42       `|`64 00`|Set Erg Power. [64 00] -> [0x0064] -> 100 dec = 100 Watts|
+|`01 42 01 00`|`64 00`|Result|
+||
+|`    43       `|`34 21` `28 00` `58 02`|Set SIM Mode( Weight, CRR, Drag )... <br/> `34 21` -> `0x2134` = 8500 dec = Weight * 100 -> 85kg <br/> `28 00` -> `0x0028` = 40 dec = CRR * 1000 = 0.040 <br/> `58 02` -> `0x0258` = 600 dec = Drag * 1000 -> 0.6 |
+|`01 43 01 00`|``||
+||
+|``|``||
+|``|``||
+|``|``||
+|``|``||
+
+
+
+
+
